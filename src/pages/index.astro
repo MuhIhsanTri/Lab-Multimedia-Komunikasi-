@@ -1,0 +1,500 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { researchTracks, labCapabilities, fieldsOfStudySlides } from '../data/research';
+import { socialProjects } from '../data/socialProjects';
+import { assistantBatches, countBatchMembers } from '../data/people';
+
+const activeCount = countBatchMembers(assistantBatches[0]);
+const latestSocial = socialProjects[0];
+
+const marqueeItems = [
+  'TELECOMMUNICATION SYSTEMS',
+  'DIGITAL SIGNAL PROCESSING',
+  'WIRELESS SENSOR NETWORKS',
+  'BROADBAND MIMO COFDM',
+  'AUGMENTED REALITY EDTECH',
+  'SMART MOBILITY & ITS',
+  'SATELLITE & UNDERWATER LINKS',
+];
+---
+
+<BaseLayout title="MCL B304 | Multimedia Communication Laboratory – ITS Surabaya">
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden bg-slate-950 text-white">
+    <!-- Real Lab Background Photo -->
+    <div
+      class="absolute inset-0 bg-cover bg-center opacity-80"
+      style="background-image: url('/images/backgroundmcl.jpeg');"
+      aria-hidden="true"
+    ></div>
+    <!-- Balanced dark scrim: preserves photo clarity while keeping hero text legible -->
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/50 to-slate-950/30"
+      aria-hidden="true"
+    ></div>
+    <div class="tech-grid-dark absolute inset-0 opacity-30 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Subtle GSM warm gold corner aura -->
+    <div
+      class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-mcl-gold/15 blur-3xl pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 lg:pt-24 lg:pb-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-mcl-gold"></span>
+            <span class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-mcl-sky">
+              Room B-304 · Dept. of Electrical Engineering · ITS
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-[-0.035em] leading-[1.04] text-white">
+            Multimedia<br />
+            <span class="text-mcl-sky">Communication</span>
+            <span class="text-mcl-gold">.</span><br />
+            Laboratory
+          </h1>
+
+          <p class="mt-6 text-[16px] sm:text-[17px] text-slate-200/90 max-w-xl leading-relaxed">
+            A center of excellence in telecommunications, signal processing, IoT, and multimedia research at
+            <strong class="text-white font-semibold">Institut Teknologi Sepuluh Nopember</strong>, Surabaya.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="/people"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-mcl-gold text-mcl-navy font-display font-bold text-[14.5px] hover:bg-amber-300 transition-colors shadow-lg shadow-black/20"
+            >
+              <span>Meet Our Team</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="/research"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white/10 border border-white/25 text-white font-semibold text-[14.5px] hover:bg-white/20 transition-colors backdrop-blur-sm"
+            >
+              <span>Explore Research</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Card (Emblem + Telemetry Specs) -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-slate-950/60 border border-white/15 backdrop-blur-md p-6 sm:p-8 overflow-hidden shadow-xl">
+            <!-- GSM 4-point spark accent -->
+            <svg
+              class="absolute -right-6 -top-6 w-28 h-28 text-mcl-gold/20 pointer-events-none"
+              viewBox="0 0 100 100"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M50 0 C54 34, 66 46, 100 50 C66 54, 54 66, 50 100 C46 66, 34 54, 0 50 C34 46, 46 34, 50 0 Z" />
+            </svg>
+
+            <div class="flex items-center gap-5 pb-6 border-b border-white/15">
+              <div class="w-20 h-20 rounded-2xl bg-white p-2.5 flex items-center justify-center shrink-0 shadow-md">
+                <img src="/images/mcl-logo.png" alt="MCL B304 Emblem" class="w-full h-full object-contain" />
+              </div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-widest text-mcl-gold">Active Batch 2026/2027</div>
+                <div class="font-display text-xl font-bold text-white mt-0.5">MCL ITS B-304</div>
+                <div class="text-[13px] text-slate-300 mt-1">Surabaya, East Java, Indonesia</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-6">
+              <div class="p-3.5 rounded-xl bg-mcl-navy/60 border border-white/10">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-white">06</div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-mcl-sky mt-1">Faculty Members</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-mcl-navy/60 border border-white/10">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-mcl-gold">{activeCount}</div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-mcl-sky mt-1">Lab Assistants</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-mcl-navy/60 border border-white/10">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-white">05</div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-mcl-sky mt-1">Research Tracks</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-mcl-navy/60 border border-white/10">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-white">B304</div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-mcl-sky mt-1">Lab Room, ITS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kinetic Signal Marquee Strip -->
+    <div class="border-t border-white/10 bg-black/25 py-3.5 overflow-hidden">
+      <div class="animate-marquee flex items-center gap-8 font-mono text-[11.5px] tracking-[0.16em] text-slate-200/90">
+        {[...marqueeItems, ...marqueeItems].map((item) => (
+          <span class="inline-flex items-center gap-8 whitespace-nowrap">
+            <span>{item}</span>
+            <span class="text-mcl-gold" aria-hidden="true">&#10022;</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT THE LABORATORY -->
+  <section class="py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+        <div class="lg:col-span-6">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="mcl-rule-bar"></div>
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mcl-blue">Laboratory Profile</div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-mcl-navy">
+                About MCL B304
+              </h2>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-[15px] text-slate-600 leading-relaxed">
+            <p>
+              Located in <strong class="text-mcl-navy font-semibold">Room B-304, Department of Electrical Engineering ITS</strong>,
+              students explore the complete pipeline of modern telecommunication systems — from transmitter to receiver, accounting for real-world environments, channels, and network behavior.
+            </p>
+            <p>
+              Applications span <em>point-to-point radio, broadcasting, cellular networks</em>, mobile and satellite links, underwater communications, and <strong class="text-mcl-navy font-semibold">Intelligent Transportation Systems (ITS)</strong> supporting smart mobility.
+            </p>
+            <p>
+              Research ranges from foundational theory to hardware and software realization in <strong class="text-mcl-navy font-semibold">digital signal processing (DSP)</strong>, source coding, analog &amp; digital modulation, channel coding, and interference mitigation.
+            </p>
+          </div>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href="/people"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mcl-navy text-white text-[13.5px] font-semibold hover:bg-mcl-blue transition-colors"
+            >
+              <span>Meet the Team</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="/activities"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-300 text-mcl-navy text-[13.5px] font-semibold hover:border-mcl-blue hover:text-mcl-blue transition-colors"
+            >
+              <span>Lab Activities</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Architectural Capability Matrix -->
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {labCapabilities.map((cap, idx) => (
+              <div class="group p-5 rounded-xl border border-slate-200 bg-mcl-canvas/70 hover:bg-white hover:border-mcl-blue/50 hover:shadow-md hover:shadow-mcl-blue/8 transition-all">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-mcl-ice text-mcl-blue group-hover:bg-mcl-navy group-hover:text-mcl-gold transition-colors">
+                    0{idx + 1}
+                  </span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-mcl-gold opacity-70 group-hover:opacity-100"></span>
+                </div>
+                <h3 class="font-display text-[15.5px] font-bold text-mcl-navy leading-snug">
+                  {cap.title}
+                </h3>
+                <p class="mt-1 text-[13px] text-slate-500 leading-relaxed">{cap.short}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH TRACKS -->
+  <section class="py-20 gsm-wash-subtle border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10 reveal">
+        <div class="flex items-center gap-3.5">
+          <div class="mcl-rule-bar"></div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mcl-blue">Academic Focus</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-mcl-navy">
+              Research Tracks
+            </h2>
+          </div>
+        </div>
+        <span class="font-mono text-[12px] font-semibold px-3 py-1 rounded-full bg-white border border-slate-200 text-mcl-navy">
+          05 Core Tracks
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+        {researchTracks.map((track) => (
+          <article class="group bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col hover:border-mcl-blue/50 hover:shadow-lg hover:shadow-mcl-navy/5 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[12px] font-semibold px-2.5 py-1 rounded-md bg-mcl-ice text-mcl-blue">
+                TRACK {track.num}
+              </span>
+              <span class="w-6 h-0.5 bg-mcl-gold rounded-full group-hover:w-10 transition-all"></span>
+            </div>
+            <h3 class="font-display text-[17.5px] font-bold text-mcl-navy leading-snug mb-2.5">
+              {track.title}
+            </h3>
+            <p class="text-[13.5px] text-slate-600 leading-relaxed mb-5 flex-1">
+              {track.desc}
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-3.5 border-t border-slate-100">
+              {track.tags.map((t) => (
+                <span class="font-mono text-[10.5px] px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+
+        <!-- High-Contrast Navy CTA Card -->
+        <div class="rounded-2xl bg-mcl-navy text-white p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="tech-grid-dark absolute inset-0 opacity-40 pointer-events-none"></div>
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-mcl-gold mb-3">
+              <span>&#10022;</span> Publications &amp; Output
+            </span>
+            <h3 class="font-display text-xl font-bold leading-snug mb-2.5">
+              Explore Full Research &amp; Lab Projects
+            </h3>
+            <p class="text-[13.5px] text-slate-300 leading-relaxed">
+              Dive deeper into our five research tracks, faculty academic profiles, and applied engineering deliverables.
+            </p>
+          </div>
+          <div class="relative z-10 mt-6 flex flex-wrap gap-2.5">
+            <a
+              href="/research"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-mcl-gold text-mcl-navy text-[13px] font-bold hover:bg-amber-300 transition-colors"
+            >
+              <span>Research Page</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="/social-projects"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 border border-white/20 text-white text-[13px] font-semibold hover:bg-white/20 transition-colors"
+            >
+              <span>Social Projects</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED 2026 SOCIAL IMPACT SPOTLIGHT -->
+  <section class="py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div class="flex items-center gap-3.5">
+          <div class="mcl-rule-bar"></div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mcl-blue">Latest Community Impact</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-mcl-navy">
+              Featured Social Project
+            </h2>
+          </div>
+        </div>
+        <a
+          href="/social-projects"
+          class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-mcl-blue hover:text-mcl-navy transition-colors"
+        >
+          <span>View all social projects</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 rounded-2xl border border-slate-200 overflow-hidden bg-mcl-canvas">
+        <div class="lg:col-span-6 relative min-h-[260px] bg-mcl-navy overflow-hidden">
+          <img
+            src={latestSocial.photos[0].src}
+            alt={latestSocial.photos[0].alt}
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+          <div class="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mcl-navy/85 backdrop-blur-sm text-white font-mono text-[11px]">
+            <span class="w-1.5 h-1.5 rounded-full bg-mcl-gold"></span>
+            <span>{latestSocial.year} · {latestSocial.techTag}</span>
+          </div>
+        </div>
+        <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-center bg-white">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-mcl-blue mb-2">
+            Abmas Tematik · DRPM ITS
+          </div>
+          <h3 class="font-display text-2xl font-bold text-mcl-navy leading-tight mb-3">
+            {latestSocial.title}
+          </h3>
+          <p class="text-[14.5px] text-slate-600 leading-relaxed mb-6">
+            {latestSocial.lead}
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="/social-projects#vlab-sd-dumas"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mcl-navy text-white text-[13.5px] font-semibold hover:bg-mcl-blue transition-colors"
+            >
+              <span>Read Full Case</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            {latestSocial.externalLink && (
+              <a
+                href={latestSocial.externalLink.href}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-slate-300 text-slate-700 text-[13px] font-semibold hover:border-mcl-blue hover:text-mcl-blue transition-colors"
+              >
+                <span>ITS News</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIELDS OF STUDY CAROUSEL -->
+  <section class="py-20 gsm-wash">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div class="flex items-center gap-3.5">
+          <div class="mcl-rule-bar"></div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-mcl-blue">Lab Competencies</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-mcl-navy">
+              Fields of Study
+            </h2>
+          </div>
+        </div>
+        <span id="fosCounter" class="font-mono text-[12px] font-semibold px-3 py-1 rounded-full bg-white border border-slate-200 text-mcl-navy">
+          01 / 0{fieldsOfStudySlides.length}
+        </span>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xl shadow-mcl-navy/6">
+        <div id="fosTrack" class="flex transition-transform duration-500 ease-out">
+          {fieldsOfStudySlides.map((slide) => (
+            <div class="min-w-full flex items-center justify-center bg-slate-50 max-h-[520px]">
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                class="w-full max-h-[520px] object-contain"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          id="fosPrev"
+          aria-label="Previous slide"
+          class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-slate-200 text-mcl-navy shadow-md hover:bg-mcl-navy hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+        >
+          &larr;
+        </button>
+        <button
+          type="button"
+          id="fosNext"
+          aria-label="Next slide"
+          class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-slate-200 text-mcl-navy shadow-md hover:bg-mcl-navy hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+        >
+          &rarr;
+        </button>
+
+        <div id="fosDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-mcl-navy/75 backdrop-blur-sm px-3 py-1.5 rounded-full">
+          {fieldsOfStudySlides.map((_, idx) => (
+            <button
+              type="button"
+              aria-label={`Slide ${idx + 1}`}
+              class={`fos-dot w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${
+                idx === 0 ? 'bg-mcl-gold w-6' : 'bg-white/50 hover:bg-white/80'
+              }`}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Quick Action Strips -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
+        <a
+          href="/people"
+          class="group flex items-center justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-mcl-blue hover:shadow-md transition-all"
+        >
+          <div>
+            <div class="font-mono text-[10.5px] uppercase tracking-widest text-mcl-blue mb-1">Directory</div>
+            <div class="font-display font-bold text-lg text-mcl-navy">Our People</div>
+            <div class="text-[13px] text-slate-500 mt-0.5">Lecturers &amp; batch 2026/2027 assistants</div>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-mcl-ice text-mcl-blue flex items-center justify-center group-hover:bg-mcl-navy group-hover:text-white transition-colors">
+            &rarr;
+          </span>
+        </a>
+
+        <a
+          href="/programs"
+          class="group flex items-center justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-mcl-blue hover:shadow-md transition-all"
+        >
+          <div>
+            <div class="font-mono text-[10.5px] uppercase tracking-widest text-mcl-blue mb-1">Events</div>
+            <div class="font-display font-bold text-lg text-mcl-navy">Programs &amp; Activities</div>
+            <div class="text-[13px] text-slate-500 mt-0.5">WaveLogic, PKM, Open House &amp; Visits</div>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-mcl-ice text-mcl-blue flex items-center justify-center group-hover:bg-mcl-navy group-hover:text-white transition-colors">
+            &rarr;
+          </span>
+        </a>
+
+        <a
+          href="/join"
+          class="group flex items-center justify-between p-6 rounded-2xl bg-mcl-navy text-white hover:bg-mcl-blue transition-colors"
+        >
+          <div>
+            <div class="font-mono text-[10.5px] uppercase tracking-widest text-mcl-gold mb-1">Recruitment</div>
+            <div class="font-display font-bold text-lg text-white">Join MCL B304</div>
+            <div class="text-[13px] text-slate-300 mt-0.5">Open recruitment &amp; lab opportunities</div>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-mcl-gold text-mcl-navy font-bold flex items-center justify-center group-hover:translate-x-1 transition-transform">
+            &rarr;
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const track = document.getElementById('fosTrack');
+  const prev = document.getElementById('fosPrev');
+  const next = document.getElementById('fosNext');
+  const counter = document.getElementById('fosCounter');
+  const dots = document.querySelectorAll('.fos-dot');
+  const total = dots.length;
+  let current = 0;
+  let timer: ReturnType<typeof setInterval> | null = null;
+
+  function goTo(idx: number) {
+    if (!track || total === 0) return;
+    current = (idx + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d, i) => {
+      d.classList.toggle('bg-mcl-gold', i === current);
+      d.classList.toggle('w-6', i === current);
+      d.classList.toggle('bg-white/50', i !== current);
+    });
+    if (counter) counter.textContent = `0${current + 1} / 0${total}`;
+  }
+
+  function restartAuto() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 4500);
+  }
+
+  prev?.addEventListener('click', () => { goTo(current - 1); restartAuto(); });
+  next?.addEventListener('click', () => { goTo(current + 1); restartAuto(); });
+  dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); restartAuto(); }));
+
+  restartAuto();
+</script>

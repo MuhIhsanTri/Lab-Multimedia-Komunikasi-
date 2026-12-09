@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { activities, type ActivityItem } from '../data/activities';
+
+const tagStyles: Record<ActivityItem['tag'], string> = {
+  Social: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  Internal: 'bg-mcl-ice text-mcl-blue border-mcl-sky/50',
+  Training: 'bg-mcl-gold-soft text-mcl-gold-deep border-mcl-gold/60',
+  Collaboration: 'bg-amber-50 text-amber-800 border-amber-200',
+  International: 'bg-teal-50 text-teal-800 border-teal-200',
+  Industry: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+};
+---
+
+<BaseLayout title="Assistant Activities | MCL B304 – Multimedia Communication Laboratory">
+  <PageHeader
+    eyebrow="MCL B304 · Life at the Lab"
+    title="Assistant Activities"
+    description="Internal bonding, technical trainings, international short programs, and industrial company visits organized by MCL's assistant team."
+    badge={`${activities.length} Highlights`}
+  />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+    <div class="space-y-16 sm:space-y-20">
+      {activities.map((act, idx) => {
+        const isReversed = idx % 2 === 1;
+        const num = String(idx + 1).padStart(2, '0');
+        const hasMultiple = act.images.length > 1;
+        return (
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal pb-16 sm:pb-20 border-b border-slate-200/80 last:border-b-0 last:pb-0">
+            <!-- Photo / Mini Slider Column -->
+            <div class={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+              <div
+                class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-mcl-navy border border-slate-200 shadow-xl shadow-mcl-navy/10 group"
+                data-act-slider={`act-${idx}`}
+              >
+                {act.images.map((src, i) => (
+                  <div
+                    data-act-slide
+                    class={`absolute inset-0 transition-opacity duration-500 ${
+                      i === 0 ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt={`${act.name} – Photo ${i + 1}`}
+                      loading="lazy"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-mcl-navy/50 via-transparent to-transparent pointer-events-none"></div>
+                  </div>
+                ))}
+
+                <!-- Tag Badge on Photo -->
+                <span class="absolute bottom-4 left-4 z-10 font-mono text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-mcl-navy/80 backdrop-blur-md text-white border border-white/20">
+                  {act.tag}
+                </span>
+
+                {hasMultiple && (
+                  <>
+                    <button
+                      type="button"
+                      data-act-prev
+                      aria-label="Previous photo"
+                      class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-mcl-navy/75 text-white hover:bg-mcl-gold hover:text-mcl-navy flex items-center justify-center cursor-pointer transition-colors backdrop-blur-sm"
+                    >
+                      &larr;
+                    </button>
+                    <button
+                      type="button"
+                      data-act-next
+                      aria-label="Next photo"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-mcl-navy/75 text-white hover:bg-mcl-gold hover:text-mcl-navy flex items-center justify-center cursor-pointer transition-colors backdrop-blur-sm"
+                    >
+                      &rarr;
+                    </button>
+
+                    <div class="absolute bottom-4 right-4 z-10 flex items-center gap-2.5">
+                      <div class="flex items-center gap-1.5" data-act-dots>
+                        {act.images.map((_, i) => (
+                          <button
+                            type="button"
+                            aria-label={`Go to photo ${i + 1}`}
+                            data-act-dot={i}
+                            class={`h-2 rounded-full transition-all cursor-pointer ${
+                              i === 0 ? 'w-5 bg-mcl-gold' : 'w-2 bg-white/60 hover:bg-white'
+                            }`}
+                          ></button>
+                        ))}
+                      </div>
+                      <span
+                        data-act-counter
+                        class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-black/45 text-white backdrop-blur-sm"
+                      >
+                        1 / {act.images.length}
+                      </span>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <!-- Info Column -->
+            <div class={`lg:col-span-5 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
+              <div class="flex items-center gap-3 mb-3">
+                <span class="font-display text-4xl sm:text-5xl font-bold tracking-tighter text-mcl-sky/70 leading-none">
+                  {num}
+                </span>
+                <span class="h-px w-8 bg-mcl-gold"></span>
+                <span class="font-mono text-[12px] font-semibold px-3 py-1 rounded-full bg-mcl-ice text-mcl-blue border border-mcl-sky/40">
+                  {act.date}
+                </span>
+              </div>
+
+              <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-mcl-navy leading-tight mb-3.5">
+                {act.name}
+              </h2>
+
+              <p class="text-[15px] text-slate-600 leading-relaxed mb-5">
+                {act.desc}
+              </p>
+
+              <span class={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[12px] font-semibold border ${tagStyles[act.tag]}`}>
+                <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70"></span>
+                {act.tag}
+              </span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-act-slider]').forEach((slider) => {
+    const slides = slider.querySelectorAll<HTMLElement>('[data-act-slide]');
+    const prev = slider.querySelector<HTMLButtonElement>('[data-act-prev]');
+    const next = slider.querySelector<HTMLButtonElement>('[data-act-next]');
+    const dots = slider.querySelectorAll<HTMLButtonElement>('[data-act-dot]');
+    const counter = slider.querySelector<HTMLElement>('[data-act-counter]');
+    const n = slides.length;
+    if (n <= 1) return;
+
+    let current = 0;
+
+    function show(idx: number) {
+      current = (idx + n) % n;
+      slides.forEach((s, i) => {
+        s.classList.toggle('opacity-100', i === current);
+        s.classList.toggle('pointer-events-auto', i === current);
+        s.classList.toggle('opacity-0', i !== current);
+        s.classList.toggle('pointer-events-none', i !== current);
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle('w-5', i === current);
+        d.classList.toggle('bg-mcl-gold', i === current);
+        d.classList.toggle('w-2', i !== current);
+        d.classList.toggle('bg-white/60', i !== current);
+      });
+      if (counter) counter.textContent = `${current + 1} / ${n}`;
+    }
+
+    prev?.addEventListener('click', () => show(current - 1));
+    next?.addEventListener('click', () => show(current + 1));
+    dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.actDot || 0))));
+  });
+</script>

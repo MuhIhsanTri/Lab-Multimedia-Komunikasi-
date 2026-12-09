@@ -1,0 +1,100 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-mcl-navy text-slate-300 relative overflow-hidden mt-20">
+  <!-- Subtle GSM top accent hairline -->
+  <div class="h-1 w-full bg-gradient-to-r from-mcl-sky via-mcl-blue to-mcl-gold"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+      <!-- Brand Column -->
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3 mb-4">
+          <img src="/images/mcl-logo.png" alt="MCL Logo" class="w-11 h-11 object-contain bg-white/10 p-1.5 rounded-lg" />
+          <div>
+            <div class="font-display font-bold text-white text-lg leading-tight">
+              Multimedia Communication Laboratory
+            </div>
+            <div class="font-mono text-[11px] text-mcl-sky tracking-wider uppercase mt-0.5">
+              Room B-304 · Dept. of Electrical Engineering · ITS
+            </div>
+          </div>
+        </div>
+        <p class="text-[13.5px] text-slate-400 leading-relaxed max-w-md mb-5">
+          A center of excellence in telecommunications, signal processing, IoT, and multimedia communication research at Institut Teknologi Sepuluh Nopember, Surabaya.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://www.instagram.com/multimediacom.its"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/8 border border-white/15 text-[12.5px] font-medium text-white hover:bg-mcl-gold hover:text-mcl-navy hover:border-mcl-gold transition-colors"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+            <span>@multimediacom.its</span>
+          </a>
+          <a
+            href="mailto:multimediacomits@gmail.com"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/8 border border-white/15 text-[12.5px] font-medium text-white hover:bg-white/15 transition-colors"
+          >
+            <span>multimediacomits@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="md:col-span-2">
+        <h6 class="font-mono text-[11px] uppercase tracking-widest text-mcl-gold mb-4">Navigate</h6>
+        <ul class="space-y-2 text-[13.5px]">
+          <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+          <li><a href="/people" class="hover:text-white transition-colors">People</a></li>
+          <li><a href="/research" class="hover:text-white transition-colors">Research</a></li>
+          <li><a href="/projects" class="hover:text-white transition-colors">Projects</a></li>
+          <li><a href="/social-projects" class="hover:text-white transition-colors">Social Projects</a></li>
+          <li><a href="/programs" class="hover:text-white transition-colors">Programs</a></li>
+          <li><a href="/activities" class="hover:text-white transition-colors">Activities</a></li>
+          <li><a href="/join" class="hover:text-white transition-colors">Join Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Research Focus -->
+      <div class="md:col-span-3">
+        <h6 class="font-mono text-[11px] uppercase tracking-widest text-mcl-gold mb-4">Research Focus</h6>
+        <ul class="space-y-2 text-[13.5px] text-slate-400">
+          <li>Telecommunications Systems</li>
+          <li>Internet of Things (IoT)</li>
+          <li>Wireless Sensor Networks</li>
+          <li>Multimedia Engineering</li>
+          <li>Digital Signal Processing</li>
+        </ul>
+      </div>
+
+      <!-- Location -->
+      <div class="md:col-span-2">
+        <h6 class="font-mono text-[11px] uppercase tracking-widest text-mcl-gold mb-4">Location</h6>
+        <p class="text-[13.5px] text-slate-400 leading-relaxed mb-3">
+          Room B-304<br />
+          Dept. of Electrical Engineering<br />
+          ITS Sukolilo, Surabaya
+        </p>
+        <a
+          href="https://www.its.ac.id"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-1 text-[13px] font-semibold text-mcl-sky hover:text-white transition-colors"
+        >
+          <span>its.ac.id</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-slate-400">
+      <span>&copy; {year} Multimedia Communication Laboratory (MCL) ITS B304. All rights reserved.</span>
+      <span class="font-mono text-[11px] text-slate-500">INSTITUT TEKNOLOGI SEPULUH NOPEMBER · SURABAYA</span>
+    </div>
+  </div>
+</footer>

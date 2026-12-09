@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mcl-navy: #08244b;
+  --color-mcl-ink: #0f172a;
+  --color-mcl-blue: #1664b8;
+  --color-mcl-blue-bright: #2a85e2;
+  --color-mcl-sky: #88c9f2;
+  --color-mcl-ice: #eef6fd;
+  --color-mcl-gold: #f2c94c;
+  --color-mcl-gold-deep: #c99714;
+  --color-mcl-gold-soft: #fef9e7;
+  --color-mcl-canvas: #f8fafc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-mcl-canvas);
+    color: var(--color-mcl-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* MCL GSM Signature Atmospheric Wash (Sky Blue + Sunburst Gold on White) */
+.gsm-wash {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 55% 65% at 4% 0%, rgba(126, 196, 242, 0.34), transparent 65%),
+    radial-gradient(ellipse 42% 58% at 98% 4%, rgba(242, 201, 76, 0.28), transparent 60%);
+}
+
+.gsm-wash-subtle {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(ellipse 45% 55% at 0% 100%, rgba(126, 196, 242, 0.22), transparent 60%),
+    radial-gradient(ellipse 35% 45% at 100% 0%, rgba(242, 201, 76, 0.16), transparent 55%);
+}
+
+/* Subtle architectural technical grid overlay */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(8, 36, 75, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 36, 75, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Editorial Section Heading Bar (Navy + Gold GSM Accent) */
+.mcl-rule-bar {
+  width: 4px;
+  height: 28px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--color-mcl-blue) 0%, var(--color-mcl-navy) 68%, var(--color-mcl-gold) 68%, var(--color-mcl-gold) 100%);
+  flex-shrink: 0;
+}
+
+/* Crisp scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Kinetic Signal Marquee (Barunastra / Sapuangin energy, subtle & fast) */
+@keyframes mclMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: mclMarquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Division panel entrance */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { socialProjects } from '../data/socialProjects';
+---
+
+<BaseLayout title="Social Projects | MCL B304 – Multimedia Communication Laboratory">
+  <PageHeader
+    eyebrow="MCL B304 · Community Service (Abmas)"
+    title="Social Projects"
+    description="Community engagement, educational technology outreach, and applied engineering initiatives delivered by MCL members across East Java."
+    badge={`${socialProjects.length} Programs`}
+  />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8 space-y-12">
+    {socialProjects.map((proj) => (
+      <article
+        id={proj.id}
+        class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-lg shadow-mcl-navy/5 reveal"
+      >
+        <!-- Header Band -->
+        <div class="bg-mcl-navy text-white px-6 sm:px-9 py-7 sm:py-8 relative overflow-hidden">
+          <div class="tech-grid-dark absolute inset-0 opacity-35 pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center gap-2 mb-3.5">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/12 border border-white/20 text-white">
+                {proj.category}
+              </span>
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-mcl-sky/20 border border-mcl-sky/35 text-mcl-sky">
+                {proj.techTag}
+              </span>
+              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-mcl-gold text-mcl-navy">
+                {proj.year}
+              </span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
+              {proj.title}
+            </h2>
+            <p class="mt-2 text-[13.5px] sm:text-[14.5px] text-slate-300 italic leading-relaxed max-w-3xl">
+              {proj.subtitle}
+            </p>
+          </div>
+        </div>
+
+        <!-- Body: Gallery + Details -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Photo Column -->
+          <div class="lg:col-span-5 p-5 sm:p-6 bg-slate-50/70 border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col gap-3">
+            {proj.photos.map((photo, idx) => (
+              <div class={`relative rounded-xl overflow-hidden bg-mcl-navy group ${idx === 0 ? 'aspect-[4/3]' : 'aspect-[16/10]'}`}>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-mcl-navy/65 via-transparent to-transparent pointer-events-none"></div>
+                <span class="absolute bottom-3 left-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-white/95">
+                  {photo.caption}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <!-- Content Column -->
+          <div class="lg:col-span-7 p-6 sm:p-8 space-y-7">
+            <p class="text-[15px] text-slate-600 leading-relaxed">
+              {proj.lead}
+            </p>
+
+            <!-- Metadata Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {proj.info.map((item) => (
+                <div class="p-3.5 rounded-xl bg-mcl-ice/70 border border-mcl-sky/35">
+                  <div class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-mcl-blue mb-1">
+                    {item.label}
+                  </div>
+                  <div class="text-[13.5px] font-semibold text-mcl-navy leading-snug">
+                    {item.value}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <!-- Modules / Highlights -->
+            <div>
+              <h3 class="font-mono text-[11.5px] font-semibold uppercase tracking-widest text-mcl-navy mb-3.5">
+                {proj.modulesTitle}
+              </h3>
+              <div class="divide-y divide-slate-100 border-t border-b border-slate-100">
+                {proj.modules.map((mod) => (
+                  <div class="py-3.5 flex items-start gap-3.5">
+                    <span class="w-8 h-8 rounded-lg bg-mcl-navy text-mcl-gold font-mono text-[12px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {mod.num}
+                    </span>
+                    <div>
+                      <div class="font-display font-bold text-[14.5px] text-mcl-navy">{mod.title}</div>
+                      <p class="mt-1 text-[13px] text-slate-600 leading-relaxed">{mod.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Program Impact -->
+            <div>
+              <h3 class="font-mono text-[11.5px] font-semibold uppercase tracking-widest text-mcl-navy mb-3.5">
+                Program Impact
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {proj.impacts.map((imp) => (
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-mcl-blue/40 hover:bg-mcl-ice/40 transition-colors">
+                    <div class="w-2 h-2 rounded-full bg-mcl-gold mb-2.5"></div>
+                    <div class="font-display font-bold text-[13.5px] text-mcl-navy mb-1">{imp.title}</div>
+                    <p class="text-[12.5px] text-slate-600 leading-relaxed">{imp.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Context Box -->
+            <div class="p-4 rounded-xl bg-mcl-ice/60 border border-mcl-sky/40 text-[13.5px] text-slate-600 leading-relaxed">
+              <strong class="text-mcl-navy">Background:</strong> {proj.background}
+              {proj.externalLink && (
+                <a
+                  href={proj.externalLink.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1 ml-1.5 font-semibold text-mcl-blue hover:text-mcl-navy underline underline-offset-2"
+                >
+                  <span>{proj.externalLink.label}</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

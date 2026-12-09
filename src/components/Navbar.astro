@@ -1,0 +1,218 @@
+---
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const isResearchGroup = ['/research', '/projects', '/social-projects'].includes(pathname);
+const isProgramGroup = ['/programs', '/activities'].includes(pathname);
+---
+
+<header class="sticky top-0 z-50 bg-white/92 backdrop-blur-md border-b border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[72px]">
+      <!-- Brand -->
+      <a href="/" class="flex items-center gap-3 group">
+        <img
+          src="/images/mcl-logo.png"
+          alt="MCL B304 Logo"
+          class="w-10 h-10 object-contain rounded-lg"
+        />
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-[16px] tracking-tight text-mcl-navy group-hover:text-mcl-blue transition-colors">
+              MCL B304
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-mcl-gold inline-block"></span>
+          </div>
+          <span class="block text-[11px] font-medium text-slate-500 tracking-wide">
+            Electrical Engineering · ITS
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+        <a
+          href="/"
+          class={`px-3.5 py-2 rounded-lg text-[14px] font-semibold transition-colors ${
+            pathname === '/'
+              ? 'text-mcl-blue bg-mcl-ice'
+              : 'text-slate-600 hover:text-mcl-navy hover:bg-slate-100/70'
+          }`}
+        >
+          Home
+        </a>
+
+        <a
+          href="/people"
+          class={`px-3.5 py-2 rounded-lg text-[14px] font-semibold transition-colors ${
+            pathname === '/people'
+              ? 'text-mcl-blue bg-mcl-ice'
+              : 'text-slate-600 hover:text-mcl-navy hover:bg-slate-100/70'
+          }`}
+        >
+          People
+        </a>
+
+        <!-- Dropdown: Research & Project -->
+        <div class="relative group">
+          <button
+            type="button"
+            class={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[14px] font-semibold transition-colors cursor-pointer ${
+              isResearchGroup
+                ? 'text-mcl-blue bg-mcl-ice'
+                : 'text-slate-600 hover:text-mcl-navy hover:bg-slate-100/70'
+            }`}
+          >
+            <span>Research &amp; Project</span>
+            <svg class="w-3.5 h-3.5 opacity-70 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 w-56 z-50">
+            <div class="bg-white border border-slate-200 rounded-xl shadow-lg shadow-slate-900/8 p-1.5">
+              <a
+                href="/research"
+                class={`flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+                  pathname === '/research' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-700 hover:bg-slate-50 hover:text-mcl-navy'
+                }`}
+              >
+                <span>Research Tracks</span>
+                <span class="font-mono text-[10px] text-slate-400">05</span>
+              </a>
+              <a
+                href="/projects"
+                class={`flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+                  pathname === '/projects' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-700 hover:bg-slate-50 hover:text-mcl-navy'
+                }`}
+              >
+                <span>Lab Projects</span>
+                <span class="font-mono text-[10px] text-slate-400">LAB</span>
+              </a>
+              <a
+                href="/social-projects"
+                class={`flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+                  pathname === '/social-projects' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-700 hover:bg-slate-50 hover:text-mcl-navy'
+                }`}
+              >
+                <span>Social Projects</span>
+                <span class="font-mono text-[10px] text-mcl-gold-deep bg-mcl-gold-soft px-1.5 py-0.5 rounded">ABMAS</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown: Programs & Activities -->
+        <div class="relative group">
+          <button
+            type="button"
+            class={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[14px] font-semibold transition-colors cursor-pointer ${
+              isProgramGroup
+                ? 'text-mcl-blue bg-mcl-ice'
+                : 'text-slate-600 hover:text-mcl-navy hover:bg-slate-100/70'
+            }`}
+          >
+            <span>Programs &amp; Activities</span>
+            <svg class="w-3.5 h-3.5 opacity-70 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 w-56 z-50">
+            <div class="bg-white border border-slate-200 rounded-xl shadow-lg shadow-slate-900/8 p-1.5">
+              <a
+                href="/programs"
+                class={`flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+                  pathname === '/programs' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-700 hover:bg-slate-50 hover:text-mcl-navy'
+                }`}
+              >
+                <span>Programs &amp; Events</span>
+                <span class="font-mono text-[10px] text-slate-400">03</span>
+              </a>
+              <a
+                href="/activities"
+                class={`flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+                  pathname === '/activities' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-700 hover:bg-slate-50 hover:text-mcl-navy'
+                }`}
+              >
+                <span>Assistant Activities</span>
+                <span class="font-mono text-[10px] text-slate-400">10</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="/join"
+          class="ml-2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mcl-navy text-white text-[13.5px] font-semibold hover:bg-mcl-blue transition-colors shadow-sm"
+        >
+          <span>Join Us</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-mcl-gold"></span>
+        </a>
+
+        <a
+          href="https://www.its.ac.id"
+          target="_blank"
+          rel="noopener"
+          class="ml-3 pl-3.5 border-l border-slate-200 opacity-90 hover:opacity-100 transition-opacity"
+          title="Institut Teknologi Sepuluh Nopember"
+        >
+          <img src="/images/Logo ITS-Biru.png" alt="ITS Logo" class="h-9 w-auto object-contain" />
+        </a>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-3 lg:hidden">
+        <a href="https://www.its.ac.id" target="_blank" rel="noopener">
+          <img src="/images/Logo ITS-Biru.png" alt="ITS Logo" class="h-8 w-auto object-contain" />
+        </a>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="p-2 rounded-lg border border-slate-200 text-mcl-navy hover:bg-slate-50 cursor-pointer"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-4 space-y-1">
+      <a href="/" class={`block px-3 py-2.5 rounded-lg text-[14px] font-semibold ${pathname === '/' ? 'bg-mcl-ice text-mcl-blue' : 'text-slate-700'}`}>Home</a>
+      <a href="/people" class={`block px-3 py-2.5 rounded-lg text-[14px] font-semibold ${pathname === '/people' ? 'bg-mcl-ice text-mcl-blue' : 'text-slate-700'}`}>People</a>
+      <div class="pt-2 pb-1 px-3 font-mono text-[10.5px] uppercase tracking-wider text-slate-400">Research &amp; Project</div>
+      <a href="/research" class={`block px-3 py-2 rounded-lg text-[14px] font-medium ${pathname === '/research' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-600'}`}>Research</a>
+      <a href="/projects" class={`block px-3 py-2 rounded-lg text-[14px] font-medium ${pathname === '/projects' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-600'}`}>Projects</a>
+      <a href="/social-projects" class={`block px-3 py-2 rounded-lg text-[14px] font-medium ${pathname === '/social-projects' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-600'}`}>Social Projects</a>
+      <div class="pt-2 pb-1 px-3 font-mono text-[10.5px] uppercase tracking-wider text-slate-400">Programs &amp; Activities</div>
+      <a href="/programs" class={`block px-3 py-2 rounded-lg text-[14px] font-medium ${pathname === '/programs' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-600'}`}>Programs</a>
+      <a href="/activities" class={`block px-3 py-2 rounded-lg text-[14px] font-medium ${pathname === '/activities' ? 'bg-mcl-ice text-mcl-blue font-semibold' : 'text-slate-600'}`}>Assistant Activities</a>
+      <div class="pt-3">
+        <a href="/join" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-full bg-mcl-navy text-white text-[14px] font-semibold">
+          <span>Join Us</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-mcl-gold"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobileMenuBtn');
+  const menu = document.getElementById('mobileMenu');
+  const iconOpen = document.getElementById('menuIconOpen');
+  const iconClose = document.getElementById('menuIconClose');
+
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    iconOpen?.classList.toggle('hidden', !isHidden);
+    iconClose?.classList.toggle('hidden', !!isHidden);
+  });
+</script>

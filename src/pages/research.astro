@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { researchTracks } from '../data/research';
+import { headOfLab, lecturers } from '../data/people';
+
+const allFaculty = [headOfLab, ...lecturers];
+---
+
+<BaseLayout title="Research | MCL B304 – Multimedia Communication Laboratory">
+  <PageHeader
+    eyebrow="MCL B304 · Research"
+    title="Research at MCL"
+    description="Five core telecommunications and multimedia research tracks driving publications, thesis work, and cross-laboratory innovation at ITS."
+    badge="05 Tracks"
+  />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8 space-y-16">
+    <!-- Research Tracks Grid -->
+    <section class="reveal">
+      <div class="flex items-center justify-between gap-4 mb-7">
+        <div class="flex items-center gap-3.5">
+          <div class="mcl-rule-bar"></div>
+          <h2 class="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-mcl-navy">
+            Research Tracks
+          </h2>
+        </div>
+        <span class="font-mono text-[12px] font-semibold px-3 py-1 rounded-full bg-mcl-ice text-mcl-blue border border-mcl-sky/40">
+          5 Focus Areas
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {researchTracks.map((track) => (
+          <article class="group bg-white rounded-2xl border border-slate-200 p-6 flex flex-col hover:border-mcl-blue/50 hover:shadow-lg hover:shadow-mcl-navy/6 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[12px] font-semibold px-2.5 py-1 rounded-md bg-mcl-ice text-mcl-blue">
+                TRACK {track.num}
+              </span>
+              <span class="w-6 h-0.5 bg-mcl-gold rounded-full group-hover:w-10 transition-all"></span>
+            </div>
+            <h3 class="font-display text-[18px] font-bold text-mcl-navy leading-snug mb-2.5">
+              {track.title}
+            </h3>
+            <p class="text-[14px] text-slate-600 leading-relaxed mb-5 flex-1">
+              {track.desc}
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-3.5 border-t border-slate-100">
+              {track.tags.map((tag) => (
+                <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded bg-slate-100 text-slate-600">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+
+        <!-- Publications Compiling Card -->
+        <div class="rounded-2xl border border-dashed border-mcl-blue/40 bg-mcl-ice/50 p-6 flex flex-col items-center justify-center text-center">
+          <span class="font-mono text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-mcl-gold-soft text-mcl-gold-deep border border-mcl-gold/50 mb-3">
+            In Progress
+          </span>
+          <h3 class="font-display text-lg font-bold text-mcl-navy mb-2">
+            Publications Archive
+          </h3>
+          <p class="text-[13.5px] text-slate-600 leading-relaxed max-w-xs">
+            Journal articles, conference papers, and student thesis indexes are being compiled. Browse faculty profiles below for live publications.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faculty Publication Indexes (PSSL-style academic directory) -->
+    <section class="reveal">
+      <div class="flex items-center gap-3.5 mb-7">
+        <div class="mcl-rule-bar"></div>
+        <div>
+          <h2 class="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-mcl-navy">
+            Faculty Research Indexes
+          </h2>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+        {allFaculty.map((fac) => (
+          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors">
+            <div>
+              <div class="font-display font-bold text-[15px] text-mcl-navy">{fac.name}</div>
+              <div class="text-[12.5px] text-slate-500">{fac.role} · {fac.email}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href={fac.scholar}
+                target="_blank"
+                rel="noopener"
+                class="px-3 py-1.5 rounded-full text-[12px] font-semibold bg-mcl-ice text-mcl-blue hover:bg-mcl-blue hover:text-white transition-colors"
+              >
+                Google Scholar &#8599;
+              </a>
+              <a
+                href={fac.sinta}
+                target="_blank"
+                rel="noopener"
+                class="px-3 py-1.5 rounded-full text-[12px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition-colors"
+              >
+                SINTA &#8599;
+              </a>
+              <a
+                href={fac.scopus}
+                target="_blank"
+                rel="noopener"
+                class="px-3 py-1.5 rounded-full text-[12px] font-semibold bg-amber-50 text-amber-800 hover:bg-amber-500 hover:text-white transition-colors"
+              >
+                Scopus &#8599;
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

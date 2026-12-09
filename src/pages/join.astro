@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { oprecPosters } from '../data/programs';
+
+const assistantRoles = [
+  'Support laboratory practicum activities',
+  'Participate in research and project development',
+  'Improve technical, analytical, and communication skills',
+  'Collaborate with passionate students in multimedia communication',
+];
+
+const whyJoin = [
+  {
+    num: '01',
+    title: 'Hands-on Experience',
+    desc: 'Work directly with real equipment and modern tools in telecommunications, digital signal processing, and IoT research.',
+  },
+  {
+    num: '02',
+    title: 'Community & Network',
+    desc: 'Build lasting connections with fellow students, alumni, lecturers, and industry engineers in telecommunications.',
+  },
+  {
+    num: '03',
+    title: 'Grow & Compete',
+    desc: 'Gain leadership experience, join PKM projects, lead training sessions, and represent MCL in national competitions.',
+  },
+];
+---
+
+<BaseLayout title="Join Us | MCL B304 – Multimedia Communication Laboratory">
+  <PageHeader
+    eyebrow="MCL B304 · Recruitment"
+    title="Become Part of MCL"
+    description="Grow, learn, and contribute to the world of multimedia communication technology alongside passionate students at ITS."
+  />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8 space-y-16">
+    <!-- Open Recruitment 2026 Card -->
+    <article
+      id="oprec2026"
+      class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-lg shadow-mcl-navy/5 reveal"
+    >
+      <div class="bg-mcl-navy text-white px-6 sm:px-9 py-7 relative overflow-hidden">
+        <div class="tech-grid-dark absolute inset-0 opacity-35 pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-mcl-sky/20 border border-mcl-sky/35 text-mcl-sky">
+              Open Recruitment
+            </span>
+            <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/35 text-mcl-gold">
+              Closed — Registration Ended
+            </span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Open Recruitment MCL Assistant 2026
+          </h2>
+          <p class="mt-1.5 text-[14px] text-slate-300">
+            Lab Assistant Team – Multimedia Communication Laboratory
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Poster Carousel -->
+        <div class="lg:col-span-5 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200/80 p-5 sm:p-6 flex items-center justify-center">
+          <div class="relative w-full max-w-sm rounded-xl overflow-hidden bg-white border border-slate-200 shadow-sm" data-oprec-carousel>
+            <div class="flex transition-transform duration-400 ease-out" data-oprec-track>
+              {oprecPosters.map((p) => (
+                <div class="min-w-full aspect-[4/5] bg-slate-100">
+                  <img src={p.src} alt={p.alt} loading="lazy" class="w-full h-full object-cover" />
+                </div>
+              ))}
+            </div>
+            <button
+              type="button"
+              data-oprec-prev
+              aria-label="Previous poster"
+              class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-mcl-navy/80 text-white hover:bg-mcl-navy flex items-center justify-center cursor-pointer transition-colors"
+            >
+              &larr;
+            </button>
+            <button
+              type="button"
+              data-oprec-next
+              aria-label="Next poster"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-mcl-navy/80 text-white hover:bg-mcl-navy flex items-center justify-center cursor-pointer transition-colors"
+            >
+              &rarr;
+            </button>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-mcl-navy/75 px-2.5 py-1 rounded-full">
+              {oprecPosters.map((_, i) => (
+                <button
+                  type="button"
+                  aria-label={`Poster ${i + 1}`}
+                  data-oprec-dot={i}
+                  class={`h-2 rounded-full transition-all cursor-pointer ${
+                    i === 0 ? 'w-5 bg-mcl-gold' : 'w-2 bg-white/50'
+                  }`}
+                ></button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+          <p class="text-[15px] text-slate-600 leading-relaxed">
+            Passionate about <strong class="text-mcl-navy">multimedia systems, communication technology, and networking</strong>?
+            Multimedia Communication Laboratory opened the opportunity to become part of our
+            <strong class="text-mcl-navy">Lab Assistant Team 2026</strong> and gain hands-on research and practicum experience.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-mcl-ice/70 border border-mcl-sky/35">
+              <div class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-mcl-blue mb-0.5">
+                Registration Period
+              </div>
+              <div class="text-[13.5px] font-semibold text-mcl-navy">9 – 12 March 2026</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-mcl-ice/70 border border-mcl-sky/35">
+              <div class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-mcl-blue mb-0.5">
+                Laboratory
+              </div>
+              <div class="text-[13.5px] font-semibold text-mcl-navy">B-304, Dept. of Electrical Engineering, ITS</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-mono text-[11.5px] font-semibold uppercase tracking-widest text-mcl-navy mb-3">
+              As a Lab Assistant, You Will
+            </h3>
+            <ul class="divide-y divide-slate-100 border-t border-b border-slate-100">
+              {assistantRoles.map((role, idx) => (
+                <li class="py-3 flex items-center gap-3.5 text-[14px] text-slate-700">
+                  <span class="w-7 h-7 rounded-md bg-mcl-navy text-mcl-gold font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <span>{role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Closed Notice -->
+          <div class="p-4 rounded-xl bg-mcl-gold-soft border border-mcl-gold/60 text-[13.5px] text-amber-950 leading-relaxed">
+            <strong>Registration has closed.</strong> The Open Recruitment MCL 2026 registration period ended on
+            <strong>12 March 2026</strong>. Follow
+            <a
+              href="https://www.instagram.com/multimediacom.its"
+              target="_blank"
+              rel="noopener"
+              class="font-bold underline underline-offset-2 text-mcl-navy"
+            >
+              @multimediacom.its
+            </a>
+            for future recruitment announcements.
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="https://www.instagram.com/multimediacom.its"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mcl-navy text-white text-[13.5px] font-semibold hover:bg-mcl-blue transition-colors"
+            >
+              <span>Follow for Updates</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a
+              href="mailto:multimediacomits@gmail.com"
+              class="text-[13px] font-medium text-slate-500 hover:text-mcl-blue transition-colors"
+            >
+              multimediacomits@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Why Join MCL? -->
+    <section class="reveal">
+      <div class="flex items-center gap-3.5 mb-7">
+        <div class="mcl-rule-bar"></div>
+        <h2 class="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-mcl-navy">
+          Why Join MCL?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {whyJoin.map((item) => (
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-mcl-blue/50 hover:shadow-lg hover:shadow-mcl-navy/6 transition-all">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-mcl-navy text-mcl-gold font-mono text-[13px] font-bold mb-4">
+              {item.num}
+            </span>
+            <h3 class="font-display text-lg font-bold text-mcl-navy mb-2">{item.title}</h3>
+            <p class="text-[14px] text-slate-600 leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-oprec-carousel]');
+  const track = root?.querySelector<HTMLElement>('[data-oprec-track]');
+  const prev = root?.querySelector<HTMLButtonElement>('[data-oprec-prev]');
+  const next = root?.querySelector<HTMLButtonElement>('[data-oprec-next]');
+  const dots = root?.querySelectorAll<HTMLButtonElement>('[data-oprec-dot]') ?? [];
+  const total = track?.children.length ?? 0;
+  let idx = 0;
+
+  function update(target: number) {
+    if (!track || total === 0) return;
+    idx = (target + total) % total;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    dots.forEach((d, i) => {
+      d.classList.toggle('w-5', i === idx);
+      d.classList.toggle('bg-mcl-gold', i === idx);
+      d.classList.toggle('w-2', i !== idx);
+      d.classList.toggle('bg-white/50', i !== idx);
+    });
+  }
+
+  prev?.addEventListener('click', () => update(idx - 1));
+  next?.addEventListener('click', () => update(idx + 1));
+  dots.forEach((d) => d.addEventListener('click', () => update(Number(d.dataset.oprecDot || 0))));
+</script>
